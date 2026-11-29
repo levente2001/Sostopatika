@@ -1,0 +1,1 @@
+(()=>{const box=document.querySelector('[data-robot-media]'),video=box?.querySelector('video');if(!video)return;video.addEventListener('loadedmetadata',()=>box.hidden=false);video.addEventListener('error',()=>box.hidden=true);if(video.readyState>=1)box.hidden=false;})();

@@ -1,0 +1,5 @@
+# Kulcspatikák RSS
+A partner dokumentációja alapján a két rögzített RSS URL az akciós újság és a magazin forrása. A hozzáféréshez a Kulcspatikáknak a tényleges kimenő IPv4-et és a webhely base URL-jét kell megadni. Egyszerre egy IP és URL regisztrálható. Ne váltsuk át a meglévő éles regisztrációt a bemutató kedvéért.
+Vercel: KULCS_BASE_URL környezeti változó legyen a regisztrált HTTPS URL. Statikus kimenő IPv4 nélkül az élő lekérés nem garantálható. A fejlesztés nem aktivál fizetős szolgáltatást.
+Meglévő tárhely: amennyiben támogatja a PHP/cURL-t, a rss/kulcs.php adapter használható; a három RSS-es HTML-oldalon a kulcs-rss.js előtt állítsuk be window.KULCS_RSS_CONFIG={base:'rss/kulcs.php'}. Ha csak statikus tárhely, külön regisztrált IP-jű backend kell. A partnerrel egyeztetendő a Referer és a képek/PDF-ek közvetlen elérhetősége. A feed tartalmát nem tároljuk tartósan, az akciós újság forrásból jelenik meg. Hónapváltáskor üres feed lehetséges. A magazin címeket és képeket mutat, a teljes cikk a hivatalos oldalon olvasható.
+Robot: helyezze a jóváhagyott videót videos/robot.mp4 útvonalra; a lejátszó csak betölthető videónál jelenik meg.
