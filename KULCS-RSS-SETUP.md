@@ -6,3 +6,5 @@ Robot: helyezze a jóváhagyott videót videos/robot.mp4 útvonalra; a lejátsz�
 
 ## Tesztadatok és éles váltás
 A js/kulcs-config.js alapértelmezésben mode:'demo': helyi, fiktív RSS XML, 20 SVG oldal, PDF szerkezeti minta és 6 mintacikk. Nincs külső RSS-lekérés. Élesítéskor a regisztrált IP és URL jóváhagyása, PHP/cURL (vagy más regisztrált backend) konfigurálása és tesztelése után mode:'live' értékre kell váltani. A tesztadat nem automatikus tartalék éles módban. A végleges csomagból eltávolítható az rss/sample könyvtár. A PDF külön szerkezeti minta, nem az SVG oldalak pontos másolata.
+
+A termékkártyák kizárólag demo módban jelennek meg, a rss/sample/products.json fiktív adataiból. Az éles feed csak PDF-et és képes oldalakat ad; valódi termékkártyákhoz külön jóváhagyott strukturált adatforrás szükséges. A magazin kategóriái a tényleges RSS kategóriákból származnak (a dokumentáció szerint élesben News), az olvasási idő becslés a leírás szószámából, a kivonat sima szövegként kerül megjelenítésre.
