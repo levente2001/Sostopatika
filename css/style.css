@@ -48,5 +48,11 @@ header nav a.btn.pink:hover,.btn.pink:hover{background:#940057;color:#fff}
 @media(max-width:600px){.grant-band{padding:8px 12px;gap:10px}.grant-link{font-size:14px}.grant-project dl{grid-template-columns:1fr;gap:5px}.grant-project dd{margin:0 0 12px}}
 @media(max-width:360px){.grant-band{padding:6px 10px}}
 
-@media(max-width:600px){.grant-logo img{height:160px}}
-@media(min-width:361px) and (max-width:600px){.grant-logo img{height:180px}}
+/* Keep the official artwork and the separate project link above the mobile fold. */
+@media(max-width:600px){
+  .grant-band{flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 16px 10px;gap:8px}
+  .grant-logo img{height:116px;width:auto;max-width:none}
+  .grant-band [role="navigation"]{width:100%;max-width:340px}
+  .grant-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #d6e0d1;border-radius:6px;background:#f3f6ed;text-decoration:none;font-size:14px;line-height:1.35}
+  .grant-link:hover,.grant-link:focus-visible{background:#eaf0df;color:#244634}
+}
