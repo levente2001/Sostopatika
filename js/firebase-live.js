@@ -1,5 +1,5 @@
 const cfg=window.SOSTO_CONFIG;
-if(cfg?.mode==='live')start().catch(()=>{const e=document.querySelector('#result,#auth-status');if(e)e.textContent='A szolgáltatás jelenleg nem elérhető.'});
+if(cfg?.mode==='live')start().catch(()=>{const e=document.querySelector('#request-unavailable,#auth-status');if(e&&e.id==='auth-status')e.textContent='A szolgáltatás jelenleg nem elérhető.'});
 async function start(){
  if(!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.privacyPolicyUrl||!cfg.appCheckSiteKey)throw Error('Configuration incomplete');
  const privacy=new URL(cfg.privacyPolicyUrl,location.href);if(privacy.protocol!=='https:')throw Error('Privacy URL must use HTTPS');
@@ -13,7 +13,7 @@ async function start(){
  const f=document.querySelector('#request');
  if(f){
  const result=document.querySelector('#result'),send=f.querySelector('[type=submit]');
- document.querySelector('#fill').hidden=true;document.querySelector('#local-info').hidden=true;
+ document.querySelector('#request-unavailable').hidden=true;f.hidden=false;
  const policy=document.querySelector('#privacy-link');policy.href=privacy.href;document.querySelector('#privacy-check').hidden=false;document.querySelector('#privacy-read').required=true;
  for(const k of ['name','phone','email','message']){f.elements[k].readOnly=false;f.elements[k].placeholder='';}
  f.elements.name.maxLength=120;f.elements.phone.maxLength=40;f.elements.email.maxLength=254;f.elements.message.maxLength=2000;
@@ -22,7 +22,7 @@ async function start(){
  }
  const records=document.querySelector('#records');if(!records)return;
  const dashboard=document.querySelector('#dashboard'),panel=document.querySelector('#auth-panel'),status=document.querySelector('#auth-status'),logout=document.querySelector('#logout'),search=document.querySelector('#search'),filter=document.querySelector('#filter');
- panel.hidden=false;document.querySelector('#reset').hidden=true;document.querySelector('#admin-local-info').hidden=true;
+ panel.hidden=false;document.querySelector('#admin-unavailable').hidden=true;document.querySelector('#reset').hidden=true;document.querySelector('#admin-local-info').hidden=true;
  let rows=[],unsubscribe;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
  function render(){document.querySelector('#stats').replaceChildren(...statuses.map(s=>{const d=el('div');d.append(el('b',String(rows.filter(r=>r.status===s).length)),document.createTextNode(s));return d}));const q=search.value.trim().toLocaleLowerCase('hu');const visible=rows.filter(r=>(!filter.value||r.status===filter.value)&&[r.id,r.name,r.message,r.email,r.phone].some(v=>String(v).toLocaleLowerCase('hu').includes(q)));document.querySelector('#count').textContent=visible.length+' / '+rows.length+' igény';records.replaceChildren();if(!visible.length)records.append(el('p','Nincs megjeleníthető igény.','empty'));for(const r of visible){const row=el('article',undefined,'desk-row'),person=el('div'),msg=el('div'),action=el('div');person.append(el('p','#'+r.id.slice(0,8)+' · '+(r.createdAt?.toDate()?.toLocaleString('hu-HU')||''),'eyebrow'),el('h3',r.name),el('small','Telefon: '+r.phone),el('small',r.email));msg.append(el('strong','Beteg üzenete'),el('p',r.message));action.append(el('span',r.status,'status-pill'));const sel=el('select');sel.setAttribute('aria-label','Igény állapota');statuses.forEach(s=>sel.add(new Option(s,s)));sel.value=r.status;sel.onchange=async()=>{sel.disabled=true;try{await db.updateDoc(db.doc(store,'requests',r.id),{status:sel.value,updatedAt:db.serverTimestamp(),updatedBy:login.currentUser.uid})}catch{status.textContent='Az állapot módosítása sikertelen.';sel.value=r.status}finally{sel.disabled=false}};action.append(sel);row.append(person,msg,action);records.append(row)}}

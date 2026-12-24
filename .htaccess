@@ -1,0 +1,13 @@
+# Merge these rules with any existing host configuration; keep existing redirects/security.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^rss/sample(?:/|$) - [R=404,L]
+  RewriteCond %{HTTP_HOST} ^(www\.)?sostogyogyszertar\.hu(:[0-9]+)?$ [NC]
+  RewriteRule ^robots\.txt$ robots-production.txt [L]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} !~ /^(www\.)?sostogyogyszertar\.hu(:[0-9]+)?$/i"
+  <Files "admin.html">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </Files>
+</IfModule>
